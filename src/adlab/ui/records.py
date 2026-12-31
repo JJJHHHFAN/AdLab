@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from adlab.ui.history_compare import compare
+
 from adlab.data.records import list_auction_runs, list_budget_runs, list_ctr_runs, list_runs
 from adlab.ui.budget import OBJECTIVE_LABELS
 from adlab.ui.formatting import format_p_value
@@ -15,6 +17,7 @@ def render_records() -> None:
 
     with ab_tab:
         runs = list_runs()
+        compare("ab", runs)
         if not runs:
             st.info("还没有 A/B 记录。运行实验后，点击「保存本次实验」。")
         for run in runs:
@@ -30,6 +33,7 @@ def render_records() -> None:
 
     with auction_tab:
         auction_runs = list_auction_runs()
+        compare("auction", auction_runs)
         if not auction_runs:
             st.info("还没有竞价记录。运行竞价实验后，点击「保存本次竞价实验」。")
         for run in auction_runs:
@@ -47,6 +51,7 @@ def render_records() -> None:
 
     with ctr_tab:
         ctr_runs = list_ctr_runs()
+        compare("ctr", ctr_runs)
         if not ctr_runs:
             st.info("还没有 CTR 记录。运行 CTR 实验后，点击「保存本次 CTR 实验」。")
         for run in ctr_runs:
@@ -58,6 +63,7 @@ def render_records() -> None:
 
     with budget_tab:
         budget_runs = list_budget_runs()
+        compare("budget", budget_runs)
         if not budget_runs:
             st.info("还没有预算记录。运行预算实验后，点击「保存本次预算实验」。")
         for run in budget_runs:
