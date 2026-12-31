@@ -7,6 +7,7 @@ def test_navigation_contains_all_planned_sections_in_order():
         "auction",
         "ctr",
         "budget",
+        "simulator",
         "ab_test",
         "bandit",
         "records",
@@ -23,5 +24,5 @@ def test_experiment_identifiers_are_unique_and_lookup_is_stable():
 
 def test_future_experiments_are_not_marked_complete():
     assert {item.slug for item in EXPERIMENTS if item.status == "available"} == {
-        "home", "auction", "ctr", "budget", "ab_test", "records", "docs"
+        "home", "auction", "ctr", "budget", "simulator", "ab_test", "records", "docs"
     }

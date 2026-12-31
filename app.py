@@ -8,6 +8,7 @@ from adlab.ui.auction import render_auction
 from adlab.ui.ctr import render_ctr
 from adlab.ui.budget import render_budget
 from adlab.ui.docs import render_docs
+from adlab.ui.simulator import render_simulator
 from adlab.ui.home import render_home
 from adlab.ui.planned import render_planned
 from adlab.ui.records import render_records
@@ -42,6 +43,8 @@ elif selected_slug == "ctr":
     render_ctr()
 elif selected_slug == "budget":
     render_budget()
+elif selected_slug == "simulator":
+    render_simulator()
 elif selected_slug == "records":
     render_records()
 elif selected_slug == "docs":
